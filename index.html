@@ -1,1 +1,867 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giovanni ed Eliana — 26 Gennaio 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --salvia: #5f7464;
+      --salvia-scuro: #435548;
+      --salvia-profondo: #2f3e33;
+      --salvia-chiaro: #7d9382;
+      --oro: #e6c678;
+      --oro-chiaro: #f8e6b6;
+      --oro-scuro: #b48e38;
+      --bianco-caldo: #fcfaf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0d0f0e;
+      color: var(--bianco-caldo);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden;
+    }
+
+    /* ================= 1. SCHERMATA INTRO IN LOOP ================= */
+    #schermataIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0f0e;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #schermataIntro.nascosta {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #videoIntro {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .velo-intro {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(16, 22, 18, 0.25) 0%, rgba(9, 12, 10, 0.68) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #canvasIntro {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .contenuto-intro {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .titolo-intro {
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 6vw, 3.8rem);
+      color: var(--bianco-caldo);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.88);
+    }
+
+    .btn-apri-cornice {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro), var(--oro-chiaro));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(230, 198, 120, 0.4);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .btn-apri-cornice:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7), 0 0 32px rgba(248, 230, 182, 0.65);
+    }
+
+    .btn-apri {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(248, 230, 182, 0.7);
+      border-radius: 999px;
+      padding: 15px 48px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--bianco-caldo);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 198, 120, 0.24) 0px,
+          rgba(230, 198, 120, 0.24) 3px,
+          transparent 3px,
+          transparent 13px
+        ),
+        linear-gradient(145deg, var(--salvia-chiaro) 0%, var(--salvia) 52%, var(--salvia-scuro) 100%);
+    }
+
+    .btn-apri::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 248, 220, 0.58),
+        transparent
+      );
+      transform: rotate(25deg);
+      animation: riflessoDorato 3.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes riflessoDorato {
+      0% { left: -75%; }
+      55% { left: 135%; }
+      100% { left: 135%; }
+    }
+
+    .scintilla-apri {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--oro-chiaro);
+      box-shadow: 0 0 10px var(--oro), 0 0 18px var(--oro-chiaro);
+      pointer-events: none;
+      animation: scintillaLoop 2.2s infinite ease-in-out;
+    }
+
+    .scintilla-apri.p1 { top: -6px; left: 14%; animation-delay: 0s; }
+    .scintilla-apri.p2 { top: 20%; right: -7px; animation-delay: 0.6s; }
+    .scintilla-apri.p3 { bottom: -5px; right: 20%; animation-delay: 1.1s; }
+    .scintilla-apri.p4 { bottom: 16%; left: -7px; animation-delay: 1.6s; }
+
+    @keyframes scintillaLoop {
+      0%, 100% { transform: scale(0.5); opacity: 0.25; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    /* ================= 2. SEZIONE VIDEO PRINCIPALE + TESTO ================= */
+    #sezioneVideo {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1d241f 0%, #0a0c0b 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #sezioneVideo.nascosta {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cornice-video {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1280px;
+      max-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #videoPrincipale {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cornice-oro {
+      pointer-events: none;
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(230, 198, 120, 0.35);
+      border-radius: 10px;
+      z-index: 2;
+    }
+
+    .sfumatura-sotto {
+      pointer-events: none;
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 38%;
+      background: linear-gradient(to top, rgba(10, 12, 11, 0.85), rgba(10, 12, 11, 0.2) 65%, transparent);
+      z-index: 2;
+    }
+
+    .overlay-testo {
+      pointer-events: none;
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 11%;
+      z-index: 3;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .overlay-testo.attivo {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .strofa-testo {
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.3rem, 3.2vw, 2.4rem);
+      line-height: 1.25;
+      color: var(--bianco-caldo);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.95);
+      white-space: pre-line;
+    }
+
+    .barra-oro {
+      width: 78px;
+      height: 1px;
+      margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+    }
+
+    .controlli-top {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 15;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bianco-caldo);
+      background: rgba(67, 85, 72, 0.82);
+      border: 1px solid rgba(230, 198, 120, 0.6);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.25s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(95, 116, 100, 0.95);
+    }
+
+    /* ================= 3. INVITO FINALE VERDE SALVIA E STRISCE DORATE ================= */
+    #schermataInvito {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 198, 120, 0.11) 0px,
+          rgba(230, 198, 120, 0.11) 4px,
+          transparent 4px,
+          transparent 20px
+        ),
+        radial-gradient(circle at top, var(--salvia-chiaro) 0%, var(--salvia) 48%, var(--salvia-profondo) 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow-y: auto;
+    }
+
+    #schermataInvito.visibile {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #canvasInvito {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .scheda-invito {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      margin: auto;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--oro-chiaro), var(--oro), var(--oro-scuro), var(--oro-chiaro));
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55), 0 0 36px rgba(248, 230, 182, 0.28);
+    }
+
+    .interno-invito {
+      position: relative;
+      border-radius: 19px;
+      padding: clamp(26px, 5vw, 44px) clamp(18px, 4.5vw, 36px);
+      text-align: center;
+      color: var(--bianco-caldo);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 198, 120, 0.16) 0px,
+          rgba(230, 198, 120, 0.16) 3px,
+          transparent 3px,
+          transparent 16px
+        ),
+        linear-gradient(160deg, rgba(95, 116, 100, 0.96) 0%, rgba(67, 85, 72, 0.98) 100%);
+      border: 1px solid rgba(248, 230, 182, 0.45);
+    }
+
+    .etichetta-invito {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--oro-chiaro);
+      margin-bottom: 10px;
+    }
+
+    .nomi-sposi {
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 6.2vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--bianco-caldo);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .divisore-dorato {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      max-width: 260px;
+    }
+
+    .divisore-dorato span.linea {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--oro-chiaro));
+    }
+
+    .divisore-dorato span.linea.dx {
+      background: linear-gradient(270deg, transparent, var(--oro-chiaro));
+    }
+
+    .divisore-dorato span.rombo {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--oro-chiaro);
+      box-shadow: 0 0 10px var(--oro);
+    }
+
+    .testo-promessa {
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      color: rgba(252, 250, 245, 0.95);
+      margin-bottom: 16px;
+    }
+
+    .data-ora-box {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(248, 230, 182, 0.55);
+      background: rgba(47, 62, 51, 0.68);
+      margin-bottom: 16px;
+    }
+
+    .data-evento {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(1.05rem, 2.8vw, 1.38rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oro-chiaro);
+    }
+
+    .ora-evento {
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.9vw, 1.5rem);
+      color: var(--bianco-caldo);
+      margin-top: 3px;
+    }
+
+    .luogo-evento {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--bianco-caldo);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .luogo-evento strong {
+      color: var(--oro-chiaro);
+      font-weight: 600;
+    }
+
+    .azioni-principali {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-invito {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bianco-caldo);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 198, 120, 0.22) 0px,
+          rgba(230, 198, 120, 0.22) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        rgba(47, 62, 51, 0.88);
+      border: 1px solid var(--oro-chiaro);
+      border-radius: 999px;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .btn-invito:hover {
+      transform: translateY(-2px);
+      background: rgba(95, 116, 100, 0.96);
+    }
+
+    /* Box IBAN Regalo */
+    .box-iban {
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(248, 230, 182, 0.5);
+      background: rgba(47, 62, 51, 0.72);
+      margin-bottom: 18px;
+    }
+
+    .titolo-iban {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--oro-chiaro);
+      margin-bottom: 8px;
+    }
+
+    .codice-iban {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+      letter-spacing: 0.08em;
+      color: var(--bianco-caldo);
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+
+    .azioni-secondarie {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INTRO IN LOOP CON PULSANTE APRI -->
+  <section id="schermataIntro" aria-label="Introduzione">
+    <video id="videoIntro" autoplay loop muted playsinline preload="auto">
+      <source src="intro.mp4" type="video/mp4" />
+    </video>
+    <div class="velo-intro"></div>
+    <canvas id="canvasIntro"></canvas>
+
+    <div class="contenuto-intro">
+      <div class="titolo-intro">Giovanni ed Eliana</div>
+
+      <div class="btn-apri-cornice">
+        <span class="scintilla-apri p1"></span>
+        <span class="scintilla-apri p2"></span>
+        <span class="scintilla-apri p3"></span>
+        <span class="scintilla-apri p4"></span>
+        <button id="btnApri" class="btn-apri" type="button">Apri</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VIDEO PRINCIPALE CON TESTO SINCRONIZZATO -->
+  <main id="sezioneVideo" class="nascosta" aria-label="Video e testo">
+    <div class="controlli-top">
+      <button id="btnAudio" class="btn-mini" type="button">Audio: On</button>
+      <button id="btnTesto" class="btn-mini" type="button">Testo: On</button>
+      <button id="btnVaiInvito" class="btn-mini" type="button">Invito</button>
+      <button id="btnTornaIntro" class="btn-mini" type="button">Intro</button>
+    </div>
+
+    <div class="cornice-video">
+      <video id="videoPrincipale" playsinline preload="auto">
+        <source src="video.mp4" type="video/mp4" />
+      </video>
+      <div class="cornice-oro"></div>
+      <div class="sfumatura-sotto"></div>
+
+      <div id="overlayTesto" class="overlay-testo" aria-live="polite">
+        <div id="strofaTesto" class="strofa-testo"></div>
+        <div class="barra-oro"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. INVITO FINALE VERDE SALVIA CON STRISCE DORATE E SCINTILLE -->
+  <section id="schermataInvito" aria-label="Invito">
+    <canvas id="canvasInvito"></canvas>
+
+    <article class="scheda-invito">
+      <div class="interno-invito">
+        <div class="etichetta-invito">Promessa di Matrimonio</div>
+        <h1 class="nomi-sposi">Giovanni ed Eliana</h1>
+
+        <div class="divisore-dorato" aria-hidden="true">
+          <span class="linea"></span>
+          <span class="rombo"></span>
+          <span class="linea dx"></span>
+        </div>
+
+        <p class="testo-promessa">
+          Saremo felici di festeggiare insieme questo giorno speciale
+        </p>
+
+        <div class="data-ora-box">
+          <div class="data-evento">26 Gennaio 2027</div>
+          <div class="ora-evento">alle ore 20.30</div>
+        </div>
+
+        <p class="luogo-evento">
+          <strong>Il Convento</strong><br />
+          Via Colli Aminei
+        </p>
+
+        <div class="azioni-principali">
+          <a
+            class="btn-invito"
+            href="https://maps.google.com/?q=Il+Convento+Via+Colli+Aminei"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portami al locale
+          </a>
+
+          <a
+            class="btn-invito"
+            href="https://wa.me/393511481691?text=Ciao%20Giovanni%20ed%20Eliana%2C%20ci%20sar%C3%B2%20il%2026%20gennaio%202027%20alle%20ore%2020.30%20a%20Il%20Convento!"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ci sarò • WhatsApp
+          </a>
+        </div>
+
+        <div class="box-iban">
+          <div class="titolo-iban">Un pensiero per noi • IBAN</div>
+          <div id="testoIban" class="codice-iban">IT67A0338501601100000222283</div>
+          <button id="btnCopiaIban" class="btn-invito" type="button">Copia IBAN</button>
+        </div>
+
+        <div class="azioni-secondarie">
+          <button id="btnRivediVideo" class="btn-invito" type="button">Rivedi Video</button>
+          <button id="btnTornaIntroDaInvito" class="btn-invito" type="button">Torna all'Intro</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    // Inserisci qui i versi del brano (cercali su Google) e regola inizio / fine in secondi
+    const STROFE_VIDEO = [
+      { inizio: 2.0,  fine: 14.5,  testo: "Inserisci qui il testo — Apertura e rose bianche" },
+      { inizio: 15.0, fine: 30.5,  testo: "Inserisci qui il testo — Ballo, abbraccio e fedi" },
+      { inizio: 31.0, fine: 46.5,  testo: "Inserisci qui il testo — Ricordi e bacio" },
+      { inizio: 47.0, fine: 59.5,  testo: "Inserisci qui il testo — Preparativi ed emozione" },
+      { inizio: 60.0, fine: 85.0,  testo: "Inserisci qui il testo — Proposta e sorriso" },
+      { inizio: 85.5, fine: 110.5, testo: "Inserisci qui il testo — Io e te, verso il tramonto" }
+    ];
+
+    const IBAN_REGALO = "IT67A0338501601100000222283";
+
+    const schermataIntro = document.getElementById("schermataIntro");
+    const videoIntro = document.getElementById("videoIntro");
+    const btnApri = document.getElementById("btnApri");
+
+    const sezioneVideo = document.getElementById("sezioneVideo");
+    const videoPrincipale = document.getElementById("videoPrincipale");
+    const overlayTesto = document.getElementById("overlayTesto");
+    const strofaTesto = document.getElementById("strofaTesto");
+
+    const schermataInvito = document.getElementById("schermataInvito");
+    const btnAudio = document.getElementById("btnAudio");
+    const btnTesto = document.getElementById("btnTesto");
+    const btnVaiInvito = document.getElementById("btnVaiInvito");
+    const btnTornaIntro = document.getElementById("btnTornaIntro");
+    const btnRivediVideo = document.getElementById("btnRivediVideo");
+    const btnTornaIntroDaInvito = document.getElementById("btnTornaIntroDaInvito");
+    const btnCopiaIban = document.getElementById("btnCopiaIban");
+
+    let testoAttivo = true;
+    let fraseMostrata = "";
+    let loopIntroAttivo = true;
+    let loopInvitoAttivo = false;
+
+    function avviaIntro() {
+      loopIntroAttivo = true;
+      loopInvitoAttivo = false;
+      schermataInvito.classList.remove("visibile");
+      sezioneVideo.classList.add("nascosta");
+      schermataIntro.classList.remove("nascosta");
+      videoPrincipale.pause();
+      overlayTesto.classList.remove("attivo");
+      fraseMostrata = "";
+
+      videoIntro.loop = true;
+      videoIntro.muted = true;
+      videoIntro.play().catch(() => {});
+      requestAnimationFrame(disegnaIntro);
+    }
+
+    async function avviaVideoPrincipale() {
+      loopIntroAttivo = false;
+      loopInvitoAttivo = false;
+      schermataInvito.classList.remove("visibile");
+      schermataIntro.classList.add("nascosta");
+      sezioneVideo.classList.remove("nascosta");
+      videoIntro.pause();
+
+      videoPrincipale.currentTime = 0;
+      videoPrincipale.muted = false;
+      btnAudio.textContent = "Audio: On";
+      fraseMostrata = "";
+
+      try {
+        await videoPrincipale.play();
+      } catch (err) {
+        videoPrincipale.muted = true;
+        btnAudio.textContent = "Audio: Off";
+        await videoPrincipale.play().catch(() => {});
+      }
+    }
+
+    function mostraInvito() {
+      loopIntroAttivo = false;
+      videoPrincipale.pause();
+      overlayTesto.classList.remove("attivo");
+      fraseMostrata = "";
+      sezioneVideo.classList.add("nascosta");
+      schermataInvito.classList.add("visibile");
+      schermataInvito.scrollTop = 0;
+
+      if (!loopInvitoAttivo) {
+        loopInvitoAttivo = true;
+        requestAnimationFrame(disegnaInvito);
+      }
+    }
+
+    function aggiornaTesto() {
+      if (!testoAttivo) {
+        overlayTesto.classList.remove("attivo");
+        fraseMostrata = "";
+        return;
+      }
+
+      const t = videoPrincipale.currentTime;
+      const strofa = STROFE_VIDEO.find(item => t >= item.inizio && t <= item.fine);
+
+      if (strofa) {
+        if (fraseMostrata !== strofa.testo) {
+          fraseMostrata = strofa.testo;
+          strofaTesto.textContent = strofa.testo;
+        }
+        overlayTesto.classList.add("attivo");
+      } else {
+        overlayTesto.classList.remove("attivo");
+        fraseMostrata = "";
+      }
+    }
+
+    btnApri.addEventListener("click", avviaVideoPrincipale);
+    btnVaiInvito.addEventListener("click", mostraInvito);
+    btnTornaIntro.addEventListener("click", avviaIntro);
+    btnTornaIntroDaInvito.addEventListener("click", avviaIntro);
+    btnRivediVideo.addEventListener("click", avviaVideoPrincipale);
+
+    btnAudio.addEventListener("click", () => {
+      videoPrincipale.muted = !videoPrincipale.muted;
+      btnAudio.textContent = videoPrincipale.muted ? "Audio: Off" : "Audio: On";
+    });
+
+    btnTesto.addEventListener("click", () => {
+      testoAttivo = !testoAttivo;
+      btnTesto.textContent = testoAttivo ? "Testo: On" : "Testo: Off";
+      aggiornaTesto();
+    });
+
+    btnCopiaIban.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(IBAN_REGALO);
+      } catch (e) {
+        const temp = document.createElement("textarea");
+        temp.value = IBAN_REGALO;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      const testoOriginale = btnCopiaIban.textContent;
+      btnCopiaIban.textContent = "IBAN Copiato!";
+      setTimeout(() => {
+        btnCopiaIban.textContent = testoOriginale;
+      }, 2200);
+    });
+
+    videoPrincipale.addEventListener("timeupdate", aggiornaTesto);
+    videoPrincipale.addEventListener("ended", mostraInvito);
+
+    // ================= SCINTILLE SU INTRO E INVITO =================
+    function creaSistemaScintille(canvasId, quantitaBase) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      let particelle = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(quantitaBase, Math.max(24, Math.floor((canvas.width * canvas.height) / 18000)));
+        particelle = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.2 + Math.random() * 2.5,
+          vy: 0.25 + Math.random() * 0.7,
+          vx: (Math.random() - 0.5) * 0.45,
+          fase: Math.random() * Math.PI * 2,
+          velFase: 0.02 + Math.random() * 0.04
+        }));
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particelle) {
+          p.y -= p.vy;
+          p.x += p.vx;
+          p.fase += p.velFase;
+
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+
+          const alpha = 0.25 + 0.75 * ((Math.sin(p.fase) + 1) / 2);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = "#f8e6b6";
+          ctx.shadowColor = "#e6c678";
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      return step;
+    }
+
+    const stepIntro = creaSistemaScintille("canvasIntro", 65);
+    const stepInvito = creaSistemaScintille("canvasInvito", 65);
+
+    function disegnaIntro() {
+      if (!loopIntroAttivo) return;
+      stepIntro();
+      requestAnimationFrame(disegnaIntro);
+    }
+
+    function disegnaInvito() {
+      if (!loopInvitoAttivo) return;
+      stepInvito();
+      requestAnimationFrame(disegnaInvito);
+    }
+
+    avviaIntro();
+  </script>
+</body>
+</html>
