@@ -2,30 +2,23 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Promessa di Matrimonio — Giovanni &amp; Eliana</title>
-
-  <meta property="og:title" content="Promessa di Matrimonio — Giovanni &amp; Eliana" />
-  <meta property="og:description" content="26 Gennaio 2027 · Ore 20:30 · Ristorante Al Convento, Napoli" />
-  <meta property="og:image" content="https://emozionidigitali.github.io/Promessa/anteprima.jpg" />
-  <meta property="og:type" content="website" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giovanni &amp; Eliana — La Nostra Promessa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sage: #6f8573;
-      --sage-deep: #4e6352;
-      --sage-soft: #eef3ee;
-      --ivory: #fbf9f4;
-      --cream: #f4efe4;
-      --gold: #c6a45c;
-      --gold-bright: #e4c67c;
-      --gold-dark: #9a7936;
-      --ink: #2c352e;
-      --ink-muted: #5c685f;
+      --bg-dark: #0e0c0a;
+      --bg-cream: #faf6f0;
+      --bg-card: #fffdf9;
+      --gold: #c6a063;
+      --gold-dark: #9c783f;
+      --gold-light: #e5cfa8;
+      --text-main: #2d251e;
+      --text-muted: #6e6156;
+      --border-soft: rgba(198, 160, 99, 0.35);
+      --transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -34,791 +27,718 @@
       padding: 0;
     }
 
-    body {
-      min-height: 100vh;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(198, 164, 92, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(111, 133, 115, 0.22), transparent 50%),
-        linear-gradient(160deg, #f7f3ea 0%, #eaf0ea 55%, #f4efe4 100%);
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
-      position: relative;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Particelle luminose / scintille nuziali */
-    .sparkles-layer {
+    /* Gestione schermate */
+    .stage {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .sparkle {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff8dc 0%, var(--gold-bright) 60%, transparent 100%);
-      box-shadow: 0 0 10px rgba(228, 198, 124, 0.85);
-      opacity: 0;
-      animation: sparkleFall linear infinite;
-    }
-
-    @keyframes sparkleFall {
-      0% {
-        transform: translateY(-10vh) scale(0.4) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.9;
-      }
-      85% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(105vh) scale(1.15) rotate(180deg);
-        opacity: 0;
-      }
-    }
-
-    .app-shell {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-      position: relative;
-      z-index: 5;
-    }
-
-    /* Barra audio discreta */
-    .music-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(251, 249, 244, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(198, 164, 92, 0.45);
-      border-radius: 999px;
-      padding: 8px 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(78, 99, 82, 0.08);
-    }
-
-    .music-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--sage-deep);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .btn-audio-toggle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, var(--sage-deep), var(--sage));
-      color: #fffdf7;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-audio-toggle:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(78, 99, 82, 0.25);
-    }
-
-    /* Sezione Video Introduttivo con dissolvenza in alto e in basso */
-    .stage-card {
-      background: rgba(251, 249, 244, 0.92);
-      border: 1px solid rgba(198, 164, 92, 0.5);
-      border-radius: 26px;
-      padding: 14px;
-      box-shadow:
-        0 18px 40px rgba(44, 53, 46, 0.12),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-      margin-bottom: 22px;
-    }
-
-    .video-frame {
-      position: relative;
       width: 100%;
-      aspect-ratio: 9 / 14;
-      max-height: 640px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #1b221d;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      z-index: 1;
     }
 
-    .video-frame video {
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* FASE 1: INTRO IN LOOP */
+    #stage-intro {
+      background: #000;
+      overflow: hidden;
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      z-index: 1;
     }
 
-    /* Sfumatura superiore e inferiore per fondere le frasi in dissolvenza e trasparenza */
-    .video-edge-fade {
+    .intro-overlay {
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 36%;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .video-edge-fade.top {
-      top: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(24, 31, 26, 0.72) 0%,
-        rgba(24, 31, 26, 0.34) 55%,
-        rgba(24, 31, 26, 0) 100%
-      );
-    }
-
-    .video-edge-fade.bottom {
-      bottom: 0;
-      background: linear-gradient(
-        to top,
-        rgba(24, 31, 26, 0.76) 0%,
-        rgba(24, 31, 26, 0.38) 55%,
-        rgba(24, 31, 26, 0) 100%
-      );
-    }
-
-    .phrase-slot {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      z-index: 4;
-      pointer-events: none;
-      text-align: center;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: rgba(251, 249, 244, 0.14);
-      backdrop-filter: blur(3px);
-      -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(0, 0, 0, 0.85) 10%,
-        #000 50%,
-        rgba(0, 0, 0, 0.85) 90%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(0, 0, 0, 0.85) 10%,
-        #000 50%,
-        rgba(0, 0, 0, 0.85) 90%,
-        transparent 100%
-      );
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 1.15s ease, transform 1.15s ease;
-    }
-
-    .phrase-slot.top-phrase {
-      top: 18px;
-    }
-
-    .phrase-slot.bottom-phrase {
-      bottom: 20px;
-    }
-
-    .phrase-slot.is-visible {
-      opacity: 0.94;
-      transform: translateY(0);
-    }
-
-    .phrase-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.18rem, 4.4vw, 1.52rem);
-      line-height: 1.35;
-      color: #fffaf0;
-      text-shadow:
-        0 2px 14px rgba(0, 0, 0, 0.65),
-        0 0 22px rgba(228, 198, 124, 0.35);
-    }
-
-    .stage-actions {
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(14, 12, 10, 0.25) 0%, rgba(14, 12, 10, 0.65) 100%);
+      z-index: 2;
       display: flex;
-      justify-content: center;
-      margin-top: 14px;
-    }
-
-    /* Card Invito principale — pulita, senza strisce interne */
-    .invite-card {
-      background: linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(246, 241, 231, 0.96) 100%);
-      border: 2px solid var(--sage);
-      border-radius: 28px;
-      padding: 34px 24px 32px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.5rem 1.5rem 4.5rem;
       text-align: center;
-      position: relative;
-      box-shadow:
-        0 22px 48px rgba(44, 53, 46, 0.14),
-        inset 0 0 0 1px rgba(198, 164, 92, 0.55);
-      opacity: 0.25;
-      transform: translateY(18px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    .invite-card.unlocked {
-      opacity: 1;
-      transform: translateY(0);
+    .intro-header {
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+      animation: fadeDown 1.2s ease forwards;
     }
 
-    .wedding-emblem {
-      width: 68px;
-      height: 44px;
-      margin: 0 auto 10px;
-      color: var(--gold-dark);
-      opacity: 0.9;
-    }
-
-    .monogram {
-      font-family: 'Alex Brush', cursive;
-      font-size: 2.3rem;
-      line-height: 1;
-      color: var(--gold-dark);
-      margin-bottom: 6px;
-    }
-
-    .invite-kicker {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
+    .intro-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
       text-transform: uppercase;
-      color: var(--sage-deep);
-      margin-bottom: 10px;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
     }
 
-    .couple-names {
-      font-family: 'Alex Brush', cursive;
-      font-size: clamp(2.8rem, 10vw, 3.8rem);
-      line-height: 1.08;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .couple-names span.amp {
-      color: var(--gold-dark);
-      padding: 0 6px;
-    }
-
-    .invite-intro-copy {
-      font-size: 1.18rem;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      font-style: italic;
-      max-width: 400px;
-      margin: 0 auto 22px;
-    }
-
-    .event-block {
-      margin-bottom: 20px;
-    }
-
-    .event-date {
+    .intro-names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--sage-deep);
-      margin-bottom: 4px;
-    }
-
-    .event-venue {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .event-address {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-    }
-
-    /* Conto alla rovescia senza strisce */
-    .countdown-box {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 22px auto 26px;
-      max-width: 420px;
-    }
-
-    .cd-cell {
-      background: rgba(238, 243, 238, 0.75);
-      border: 1px solid rgba(198, 164, 92, 0.4);
-      border-radius: 14px;
-      padding: 10px 4px;
-    }
-
-    .cd-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--sage-deep);
-      display: block;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
       line-height: 1.1;
     }
 
-    .cd-lbl {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      display: block;
-    }
-
-    /* Pulsanti vivi e reattivi */
-    .buttons-stack {
+    .open-btn-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 8px;
+      align-items: center;
+      gap: 0.9rem;
     }
 
-    .btn-lively {
+    .btn-open {
       position: relative;
-      overflow: hidden;
+      background: rgba(250, 246, 240, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold-light);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 1rem 3.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(229, 207, 168, 0.45);
+      animation: pulseRing 2.4s infinite;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-open:hover, .btn-open:active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1a140f;
+      transform: scale(1.04);
+    }
+
+    .open-hint {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+    }
+
+    /* FASE 2: VIDEO PRINCIPALE */
+    #stage-video {
+      background: #000;
+    }
+
+    .main-video-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      background: #000;
     }
 
-    .btn-lively::after {
+    #main-video {
+      width: 100%;
+      height: 100%;
+      max-height: 100dvh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
+      z-index: 5;
+    }
+
+    .video-badge {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-skip {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-skip:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #16110c;
+    }
+
+    .video-bottom-cta {
+      position: absolute;
+      bottom: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .video-bottom-cta.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* FASE 3: INVITO FINALE */
+    #stage-invite {
+      position: relative;
+      height: auto;
+      min-height: 100dvh;
+      display: none;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(198, 160, 99, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(198, 160, 99, 0.13) 0%, transparent 50%);
+      padding: 2.5rem 1.1rem 4rem;
+    }
+
+    #stage-invite.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .invite-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 2.8rem 1.8rem;
+      box-shadow: 0 24px 60px rgba(45, 37, 30, 0.1);
+      text-align: center;
+      position: relative;
+      animation: riseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .invite-card::before {
       content: "";
       position: absolute;
-      top: -50%;
-      left: -75%;
-      width: 45%;
-      height: 200%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.42),
-        transparent
-      );
-      transform: skewX(-22deg);
-      animation: sheenSweep 3.8s ease-in-out infinite;
+      inset: 10px;
+      border: 1px solid rgba(198, 160, 99, 0.28);
+      border-radius: 14px;
       pointer-events: none;
     }
 
-    @keyframes sheenSweep {
-      0%, 70% {
-        left: -75%;
-      }
-      100% {
-        left: 135%;
-      }
+    .monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--gold-dark);
+      background: rgba(198, 160, 99, 0.06);
     }
 
-    .btn-lively:hover {
-      transform: translateY(-3px) scale(1.015);
-      filter: brightness(1.04);
+    .invite-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
     }
 
-    .btn-lively:active {
-      transform: translateY(0) scale(0.98);
+    .invite-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 3.6rem);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.08;
+      margin-bottom: 0.4rem;
     }
 
-    .btn-primary-sage {
-      background: linear-gradient(135deg, var(--sage-deep) 0%, var(--sage) 100%);
-      color: #fffdf8;
-      box-shadow: 0 10px 24px rgba(78, 99, 82, 0.28);
+    .invite-ampersand {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-dark);
     }
 
-    .btn-primary-sage:hover {
-      box-shadow: 0 14px 28px rgba(78, 99, 82, 0.38);
+    .invite-event-type {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
     }
 
-    .btn-gold-pulse {
-      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 55%, var(--gold-bright) 100%);
-      color: #1f2620;
-      box-shadow: 0 10px 24px rgba(198, 164, 92, 0.34);
-      animation: gentleGlow 2.8s ease-in-out infinite;
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1.5rem auto;
+      width: 70%;
     }
 
-    @keyframes gentleGlow {
-      0%, 100% {
-        box-shadow: 0 8px 20px rgba(198, 164, 92, 0.28);
-      }
-      50% {
-        box-shadow: 0 12px 28px rgba(198, 164, 92, 0.52);
-      }
+    .divider span {
+      height: 1px;
+      flex: 1;
+      background: var(--border-soft);
     }
 
-    .btn-outline-sage {
-      background: rgba(255, 253, 248, 0.85);
-      color: var(--sage-deep);
-      border: 1.5px solid var(--sage);
-      box-shadow: 0 6px 16px rgba(78, 99, 82, 0.12);
+    .divider i {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
     }
 
-    .btn-outline-sage:hover {
-      background: var(--sage-soft);
-      box-shadow: 0 10px 22px rgba(78, 99, 82, 0.2);
+    .invite-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 1.8rem;
     }
 
-    .rsvp-row {
+    .details-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
     }
 
-    .iban-panel {
-      display: none;
-      margin-top: 12px;
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(238, 243, 238, 0.8);
-      border: 1px solid rgba(198, 164, 92, 0.5);
+    .detail-box {
+      background: rgba(250, 246, 240, 0.75);
+      border: 1px solid rgba(198, 160, 99, 0.25);
+      border-radius: 12px;
+      padding: 1.1rem 1rem;
+    }
+
+    .detail-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .detail-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sezione RSVP */
+    .rsvp-section {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .rsvp-heading {
       text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
     }
 
-    .iban-panel.open {
+    .rsvp-sub {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.95rem;
+    }
+
+    .form-group label {
       display: block;
-      animation: fadePanel 0.35s ease;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
     }
 
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(-6px); }
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border: 1px solid rgba(198, 160, 99, 0.45);
+      border-radius: 10px;
+      background: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-dark);
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(156, 120, 63, 0.28);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .rsvp-feedback {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: rgba(198, 160, 99, 0.14);
+      border: 1px solid var(--gold);
+      text-align: center;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .replay-links {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(229, 207, 168, 0.55); }
+      70% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 18px rgba(229, 207, 168, 0); }
+      100% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(229, 207, 168, 0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .iban-code {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-      background: #ffffff;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px dashed var(--gold-dark);
-      margin: 8px 0 10px;
-      word-break: break-all;
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .copy-feedback {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.74rem;
-      color: var(--sage-deep);
-      margin-top: 6px;
-      min-height: 18px;
-    }
-
-    @media (max-width: 420px) {
-      .rsvp-row {
-        grid-template-columns: 1fr;
+    @media (min-width: 520px) {
+      .details-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .detail-box.full {
+        grid-column: 1 / -1;
       }
       .invite-card {
-        padding: 28px 16px 26px;
+        padding: 3.4rem 2.8rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
 
-  <audio id="bgMusic" src="canzone.mp3.mp3" loop preload="auto"></audio>
-
-  <main class="app-shell">
-    <div class="music-bar">
-      <span class="music-label" id="musicStatus">♪ Melodia d'amore in sottofondo</span>
-      <button type="button" class="btn-audio-toggle" id="audioToggleBtn">Attiva Audio</button>
-    </div>
-
-    <section class="stage-card" aria-label="Video introduttivo">
-      <div class="video-frame">
-        <video id="introVideo" src="gia.mp4" playsinline webkit-playsinline autoplay muted loop></video>
-        <div class="video-edge-fade top"></div>
-        <div class="video-edge-fade bottom"></div>
-
-        <div class="phrase-slot top-phrase" id="topPhraseSlot">
-          <p class="phrase-text" id="topPhraseText"></p>
-        </div>
-
-        <div class="phrase-slot bottom-phrase" id="bottomPhraseSlot">
-          <p class="phrase-text" id="bottomPhraseText"></p>
-        </div>
+  <!-- 1. SCHERMATA INTRO IN LOOP CON PULSANTE APRI -->
+  <section id="stage-intro" class="stage active" aria-label="Introduzione">
+    <video id="intro-video" class="bg-video" src="./intro.mp4" autoplay loop muted playsinline></video>
+    <div class="intro-overlay">
+      <div class="intro-header">
+        <p class="intro-subtitle">Un nuovo capitolo insieme</p>
+        <h1 class="intro-names">Giovanni &amp; Eliana</h1>
       </div>
 
-      <div class="stage-actions">
-        <button type="button" class="btn-lively btn-gold-pulse" id="goToInviteBtn">
-          ✦ Scopri l'Invito di Promessa ✦
+      <div class="open-btn-wrap">
+        <button id="btn-open" class="btn-open" type="button">Apri</button>
+        <span class="open-hint">Tocca per scoprire la nostra promessa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCHERMATA VIDEO PRINCIPALE -->
+  <section id="stage-video" class="stage" aria-label="Video Promessa">
+    <div class="main-video-container">
+      <div class="video-top-bar">
+        <span class="video-badge">Giovanni &amp; Eliana</span>
+        <button id="btn-skip" class="btn-skip" type="button">Vai all'invito &rarr;</button>
+      </div>
+
+      <video id="main-video" src="./video.mp4" controls playsinline></video>
+
+      <div id="video-end-cta" class="video-bottom-cta">
+        <button id="btn-to-invite" class="btn-open" type="button" style="font-size:1.15rem; padding:0.85rem 2.2rem;">
+          Apri l'invito
         </button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="invite-card unlocked" id="inviteCard" aria-label="Invito di Promessa di Matrimonio">
-      <!-- Emblema nuziale delicato in stile matrimonio -->
-      <svg class="wedding-emblem" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="32" cy="26" r="11" stroke="currentColor" stroke-width="1.6" />
-        <circle cx="48" cy="26" r="11" stroke="currentColor" stroke-width="1.6" />
-        <path d="M40 9 C36 6, 32 9, 40 15 C48 9, 44 6, 40 9 Z" fill="currentColor" opacity="0.8" />
-      </svg>
-
+  <!-- 3. SCHERMATA INVITO FINALE -->
+  <main id="stage-invite" class="stage" aria-label="Invito alla Promessa">
+    <article class="invite-card">
       <div class="monogram">G &amp; E</div>
-      <p class="invite-kicker">Promessa di Matrimonio</p>
+      <p class="invite-tag">Con immensa gioia</p>
+      <h2 class="invite-title">Giovanni <span class="invite-ampersand">&amp;</span> Eliana</h2>
+      <p class="invite-event-type">La Nostra Promessa</p>
 
-      <h1 class="couple-names">
-        Giovanni <span class="amp">&amp;</span> Eliana
-      </h1>
+      <div class="divider">
+        <span></span><i></i><span></span>
+      </div>
 
-      <p class="invite-intro-copy">
-        Con la gioia nel cuore desideriamo condividere con voi il nostro sì d'amore,
-        tra brindisi, emozioni e calore di famiglia.
+      <p class="invite-quote">
+        &ldquo;Ogni grande storia inizia con un piccolo passo insieme. Saremo felici di avervi accanto nel giorno in cui pronunceremo la nostra promessa.&rdquo;
       </p>
 
-      <div class="event-block">
-        <p class="event-date">Martedì 26 Gennaio 2027 · Ore 20:30</p>
-        <p class="event-venue">Ristorante Al Convento</p>
-        <p class="event-address">Via Cupa Camaldoli 14, 80131 Napoli</p>
-      </div>
-
-      <div class="countdown-box" id="countdownBox" aria-label="Conto alla rovescia">
-        <div class="cd-cell">
-          <span class="cd-num" id="cdDays">00</span>
-          <span class="cd-lbl">Giorni</span>
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Quando</div>
+          <div class="detail-value">Data da definire</div>
+          <div class="detail-sub">Ore 11:30</div>
         </div>
-        <div class="cd-cell">
-          <span class="cd-num" id="cdHours">00</span>
-          <span class="cd-lbl">Ore</span>
+        <div class="detail-box">
+          <div class="detail-label">Cerimonia</div>
+          <div class="detail-value">Comune / Sala</div>
+          <div class="detail-sub">A seguire brindisi insieme</div>
         </div>
-        <div class="cd-cell">
-          <span class="cd-num" id="cdMins">00</span>
-          <span class="cd-lbl">Minuti</span>
-        </div>
-        <div class="cd-cell">
-          <span class="cd-num" id="cdSecs">00</span>
-          <span class="cd-lbl">Secondi</span>
+        <div class="detail-box full">
+          <div class="detail-label">Ricevimento</div>
+          <div class="detail-value">Location dell'Evento</div>
+          <div class="detail-sub">Via / Città — Vi aspettiamo per festeggiare</div>
         </div>
       </div>
 
-      <div class="buttons-stack">
-        <div class="rsvp-row">
-          <a
-            class="btn-lively btn-primary-sage"
-            href="https://wa.me/393511481691?text=Ciao%20Giovanni%2C%20confermiamo%20con%20gioia%20la%20nostra%20partecipazione%20alla%20promessa%20del%2026%20gennaio%202027%20all%27Al%20Convento!"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ♥ Conferma Giovanni
-          </a>
-          <a
-            class="btn-lively btn-primary-sage"
-            href="https://wa.me/393881247381?text=Ciao%20Eliana%2C%20confermiamo%20con%20gioia%20la%20nostra%20partecipazione%20alla%20promessa%20del%2026%20gennaio%202027%20all%27Al%20Convento!"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ♥ Conferma Eliana
-          </a>
-        </div>
+      <section class="rsvp-section" aria-label="Conferma partecipazione">
+        <h3 class="rsvp-heading">Conferma la tua presenza</h3>
+        <p class="rsvp-sub">Facci sapere se sarai dei nostri</p>
 
-        <a
-          class="btn-lively btn-outline-sage"
-          href="https://www.google.com/maps/search/?api=1&query=Ristorante+Al+Convento+Via+Cupa+Camaldoli+14+80131+Napoli"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          ✦ Indicazioni Ristorante Al Convento
-        </a>
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="guest-name">Nome e Cognome</label>
+            <input type="text" id="guest-name" class="form-control" placeholder="Es. Marco Rossi" required />
+          </div>
 
-        <button type="button" class="btn-lively btn-gold-pulse" id="honeymoonToggleBtn">
-          ✈ Viaggio di Nozze
-        </button>
+          <div class="form-group">
+            <label for="guest-status">Partecipazione</label>
+            <select id="guest-status" class="form-control">
+              <option value="Parteciperò con gioia">Parteciperò con gioia</option>
+              <option value="Purtroppo non potrò esserci">Purtroppo non potrò esserci</option>
+            </select>
+          </div>
 
-        <div class="iban-panel" id="ibanPanel">
-          <p class="event-address">Contributo per il nostro viaggio insieme</p>
-          <p class="event-venue" style="font-size:1.1rem; margin-top:4px;">Intestato a: Giovanni &amp; Eliana</p>
-          <div class="iban-code" id="ibanText">IT00X0000000000000000000000</div>
-          <button type="button" class="btn-lively btn-primary-sage" id="copyIbanBtn" style="padding:10px 16px; font-size:0.75rem;">
-            Copia IBAN
-          </button>
-          <div class="copy-feedback" id="copyFeedback"></div>
-        </div>
+          <div class="form-group">
+            <label for="guest-count">Numero di persone</label>
+            <input type="number" id="guest-count" class="form-control" min="1" max="10" value="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-notes">Note o intolleranze (facoltativo)</label>
+            <input type="text" id="guest-notes" class="form-control" placeholder="Allergie, seggiolone, ecc." />
+          </div>
+
+          <button type="submit" class="btn-submit">Invia Conferma</button>
+        </form>
+
+        <div id="rsvp-feedback" class="rsvp-feedback"></div>
+      </section>
+
+      <div class="replay-links">
+        <button type="button" id="btn-replay-video" class="link-btn">Rivedi il video</button>
+        <button type="button" id="btn-replay-intro" class="link-btn">Torna all'inizio</button>
       </div>
-    </section>
+    </article>
   </main>
 
   <script>
-    (function () {
-      const topPhrases = [
-        "Due cuori che si cercano da sempre...",
-        "Ogni sguardo racconta una promessa...",
-        "Tra fiori, sguardi e luce d'amore..."
-      ];
+    const stageIntro = document.getElementById('stage-intro');
+    const stageVideo = document.getElementById('stage-video');
+    const stageInvite = document.getElementById('stage-invite');
 
-      const bottomPhrases = [
-        "Il nostro cammino continua insieme a voi.",
-        "26 Gennaio 2027 · Ristorante Al Convento, Napoli.",
-        "Una sera da custodire per sempre nel cuore."
-      ];
+    const introVideo = document.getElementById('intro-video');
+    const mainVideo = document.getElementById('main-video');
 
-      const topSlot = document.getElementById("topPhraseSlot");
-      const bottomSlot = document.getElementById("bottomPhraseSlot");
-      const topText = document.getElementById("topPhraseText");
-      const bottomText = document.getElementById("bottomPhraseText");
+    const btnOpen = document.getElementById('btn-open');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnToInvite = document.getElementById('btn-to-invite');
+    const videoEndCta = document.getElementById('video-end-cta');
 
-      let topIndex = 0;
-      let bottomIndex = 0;
+    const btnReplayVideo = document.getElementById('btn-replay-video');
+    const btnReplayIntro = document.getElementById('btn-replay-intro');
 
-      function cyclePhrase(slotEl, textEl, list, currentIdx) {
-        slotEl.classList.remove("is-visible");
-        setTimeout(() => {
-          textEl.textContent = list[currentIdx];
-          requestAnimationFrame(() => {
-            slotEl.classList.add("is-visible");
-          });
-        }, 1150);
-      }
-
-      topText.textContent = topPhrases[0];
-      bottomText.textContent = bottomPhrases[0];
-      requestAnimationFrame(() => {
-        topSlot.classList.add("is-visible");
-        bottomSlot.classList.add("is-visible");
+    function showStage(target) {
+      [stageIntro, stageVideo, stageInvite].forEach(el => {
+        el.classList.remove('active');
       });
 
-      setInterval(() => {
-        topIndex = (topIndex + 1) % topPhrases.length;
-        cyclePhrase(topSlot, topText, topPhrases, topIndex);
-      }, 5400);
-
-      setInterval(() => {
-        bottomIndex = (bottomIndex + 1) % bottomPhrases.length;
-        cyclePhrase(bottomSlot, bottomText, bottomPhrases, bottomIndex);
-      }, 6200);
-
-      // Audio
-      const bgMusic = document.getElementById("bgMusic");
-      const audioBtn = document.getElementById("audioToggleBtn");
-      const musicStatus = document.getElementById("musicStatus");
-      let isPlaying = false;
-
-      function updateAudioUI(playing) {
-        isPlaying = playing;
-        audioBtn.textContent = playing ? "Pausa Audio" : "Attiva Audio";
-        musicStatus.textContent = playing ? "♪ Musica attiva — Giovanni & Eliana" : "♪ Melodia d'amore in sottofondo";
+      if (target === 'intro') {
+        stageInvite.style.display = 'none';
+        stageIntro.classList.add('active');
+        mainVideo.pause();
+        mainVideo.currentTime = 0;
+        introVideo.play().catch(() => {});
+      } else if (target === 'video') {
+        stageInvite.style.display = 'none';
+        stageVideo.classList.add('active');
+        videoEndCta.classList.remove('visible');
+        introVideo.pause();
+        mainVideo.currentTime = 0;
+        mainVideo.muted = false;
+        mainVideo.play().catch(() => {
+          // Se il browser blocca l'autoplay con audio, avvia comunque
+          mainVideo.muted = true;
+          mainVideo.play().catch(() => {});
+        });
+      } else if (target === 'invite') {
+        introVideo.pause();
+        mainVideo.pause();
+        stageInvite.style.display = 'flex';
+        requestAnimationFrame(() => {
+          stageInvite.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       }
+    }
 
-      function tryStartAudio() {
-        if (isPlaying) return;
-        bgMusic.currentTime = 0;
-        bgMusic.play().then(() => {
-          updateAudioUI(true);
-        }).catch(() => {});
-      }
+    // Avvio sicuro del loop intro su mobile
+    window.addEventListener('DOMContentLoaded', () => {
+      introVideo.play().catch(() => {});
+    });
 
-      audioBtn.addEventListener("click", () => {
-        if (!isPlaying) {
-          bgMusic.play().then(() => updateAudioUI(true)).catch(() => {});
-        } else {
-          bgMusic.pause();
-          updateAudioUI(false);
+    // 1 -> 2: Pulsante "Apri" avvia il video principale
+    btnOpen.addEventListener('click', () => {
+      showStage('video');
+    });
+
+    // 2 -> 3: Passaggio automatico alla fine del video principale
+    mainVideo.addEventListener('ended', () => {
+      videoEndCta.classList.add('visible');
+      setTimeout(() => {
+        if (stageVideo.classList.contains('active')) {
+          showStage('invite');
         }
-      });
+      }, 900);
+    });
 
-      document.addEventListener("pointerdown", tryStartAudio, { once: true });
+    // Pulsante manuale per andare subito all'invito
+    btnSkip.addEventListener('click', () => showStage('invite'));
+    btnToInvite.addEventListener('click', () => showStage('invite'));
 
-      // Scroll fluido verso invito e avvio audio se non ancora partito
-      document.getElementById("goToInviteBtn").addEventListener("click", () => {
-        tryStartAudio();
-        document.getElementById("inviteCard").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+    // Pulsanti per rivedere il video o tornare all'intro
+    btnReplayVideo.addEventListener('click', () => showStage('video'));
+    btnReplayIntro.addEventListener('click', () => showStage('intro'));
 
-      // Pannello Viaggio di Nozze / IBAN
-      const honeymoonBtn = document.getElementById("honeymoonToggleBtn");
-      const ibanPanel = document.getElementById("ibanPanel");
-      const copyIbanBtn = document.getElementById("copyIbanBtn");
-      const ibanText = document.getElementById("ibanText");
-      const copyFeedback = document.getElementById("copyFeedback");
+    // Gestione invio modulo RSVP
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpFeedback = document.getElementById('rsvp-feedback');
 
-      honeymoonBtn.addEventListener("click", () => {
-        ibanPanel.classList.toggle("open");
-      });
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const status = document.getElementById('guest-status').value;
+      const count = document.getElementById('guest-count').value;
 
-      copyIbanBtn.addEventListener("click", () => {
-        const value = ibanText.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(value).then(() => {
-            copyFeedback.textContent = "IBAN copiato negli appunti ✓";
-          }).catch(() => {
-            copyFeedback.textContent = "Seleziona e copia l'IBAN qui sopra.";
-          });
-        } else {
-          copyFeedback.textContent = "Seleziona e copia l'IBAN qui sopra.";
-        }
-      });
-
-      // Conto alla rovescia al 26 Gennaio 2027 ore 20:30
-      const targetDate = new Date("2027-01-26T20:30:00+01:00").getTime();
-      const elDays = document.getElementById("cdDays");
-      const elHours = document.getElementById("cdHours");
-      const elMins = document.getElementById("cdMins");
-      const elSecs = document.getElementById("cdSecs");
-
-      function updateCountdown() {
-        const now = Date.now();
-        const diff = Math.max(0, targetDate - now);
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        elDays.textContent = String(days).padStart(2, "0");
-        elHours.textContent = String(hours).padStart(2, "0");
-        elMins.textContent = String(mins).padStart(2, "0");
-        elSecs.textContent = String(secs).padStart(2, "0");
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // Scintille decorative
-      const sparklesLayer = document.getElementById("sparklesLayer");
-      for (let i = 0; i < 18; i++) {
-        const sp = document.createElement("span");
-        sp.className = "sparkle";
-        sp.style.left = `${Math.random() * 100}%`;
-        sp.style.animationDuration = `${7 + Math.random() * 7}s`;
-        sp.style.animationDelay = `${Math.random() * 6}s`;
-        sparklesLayer.appendChild(sp);
-      }
-    })();
+      rsvpForm.style.display = 'none';
+      rsvpFeedback.style.display = 'block';
+      rsvpFeedback.innerHTML = `
+        <strong>Grazie ${name}!</strong><br>
+        Abbiamo registrato la tua risposta: <em>${status}</em> (${count} ${Number(count) === 1 ? 'persona' : 'persone'}).
+      `;
+    });
   </script>
 </body>
 </html>
