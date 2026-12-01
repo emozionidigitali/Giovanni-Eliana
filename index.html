@@ -6,7 +6,7 @@
   <title>Giovanni ed Eliana — La Nostra Promessa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --sage-dark: #33473b;
@@ -16,7 +16,8 @@
       --ivory: #fcfaf5;
       --ivory-warm: #f6f1e7;
       --gold: #c59f59;
-      --gold-deep: #967232;
+      --gold-deep: #8c6623;
+      --gold-bright: #f2dc9b;
       --gold-champagne: #ebd6ab;
       --ink-dark: #25332b;
       --ink-soft: #596960;
@@ -36,6 +37,95 @@
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Effetto testo oro metallizzato con riflesso luminoso */
+    .gold-foil-text {
+      background: linear-gradient(
+        115deg,
+        #8c6623 0%,
+        #c59f59 24%,
+        #f5e1a4 45%,
+        #fff4cf 50%,
+        #f5e1a4 55%,
+        #b88c3e 76%,
+        #8c6623 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 1px 1px rgba(140, 102, 35, 0.16));
+    }
+
+    /* Variante oro più brillante per sfondi verde salvia scuri */
+    .gold-foil-light {
+      background: linear-gradient(
+        115deg,
+        #d4b068 0%,
+        #f3dfa2 28%,
+        #ffffff 50%,
+        #f3dfa2 72%,
+        #c89f50 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5s linear infinite;
+      filter: drop-shadow(0 2px 10px rgba(20, 32, 24, 0.35));
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    /* Layer particelle e scintille dorate */
+    .sparkles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: var(--size, 10px);
+      height: var(--size, 10px);
+      opacity: 0;
+      animation: twinkleFloat var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .sparkle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(242, 220, 155, 0.85));
+    }
+
+    @keyframes twinkleFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.4) rotate(0deg);
+      }
+      35% {
+        opacity: 0.95;
+        transform: translateY(-4px) scale(1.1) rotate(35deg);
+      }
+      65% {
+        opacity: 0.75;
+        transform: translateY(-14px) scale(0.85) rotate(70deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.35) rotate(110deg);
+      }
     }
 
     /* Gestione fasi */
@@ -103,11 +193,10 @@
 
     .intro-names {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.1rem, 10vw, 4.8rem);
+      font-size: clamp(3.2rem, 10vw, 4.9rem);
       font-weight: 400;
-      color: #fffdf8;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.48);
-      line-height: 1.05;
+      line-height: 1.08;
+      padding: 0 0.4rem;
     }
 
     .open-btn-wrap {
@@ -115,17 +204,19 @@
       flex-direction: column;
       align-items: center;
       gap: 0.85rem;
+      position: relative;
+      z-index: 4;
     }
 
     .btn-open {
-      background: rgba(51, 71, 59, 0.65);
+      background: rgba(51, 71, 59, 0.68);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--gold-champagne);
-      color: #fffdf8;
+      color: var(--gold-champagne);
       font-family: 'Cinzel', serif;
       font-size: 1.15rem;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.32em;
       text-transform: uppercase;
       padding: 1.05rem 3.4rem;
@@ -146,12 +237,12 @@
     .open-hint {
       font-size: 0.7rem;
       letter-spacing: 0.2em;
-      color: rgba(255, 253, 248, 0.88);
+      color: var(--gold-champagne);
       text-transform: uppercase;
     }
 
     /* =========================================
-       FASE 2: VIDEO GRANDE + FRASI LIBERE SOTTO
+       FASE 2: VIDEO GRANDE + FRASI DORATE LIBERE SOTTO
        ========================================= */
     #stage-video {
       background: linear-gradient(180deg, #4c6656 0%, #688473 50%, #486152 100%);
@@ -170,18 +261,19 @@
     }
 
     .video-badge {
-      color: var(--gold-champagne);
       font-family: 'Great Vibes', cursive;
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       letter-spacing: 0.02em;
+      padding-right: 0.3rem;
     }
 
     .btn-skip {
-      background: transparent;
-      border: 1px solid rgba(235, 214, 171, 0.65);
-      color: #fffdf8;
+      background: rgba(36, 51, 42, 0.35);
+      border: 1px solid rgba(235, 214, 171, 0.75);
+      color: var(--gold-champagne);
       font-family: 'Cinzel', serif;
       font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       padding: 0.5rem 1.05rem;
@@ -206,9 +298,10 @@
       justify-content: center;
       padding: 0.2rem 0.6rem 1.5rem;
       gap: 1.25rem;
+      position: relative;
+      z-index: 4;
     }
 
-    /* Video molto più grande */
     .video-wrapper {
       width: 100%;
       display: flex;
@@ -217,7 +310,7 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 22px 55px rgba(20, 31, 24, 0.38);
-      border: 1px solid rgba(235, 214, 171, 0.45);
+      border: 1.5px solid rgba(235, 214, 171, 0.65);
       background: #0e1410;
     }
 
@@ -230,13 +323,14 @@
       background: #0e1410;
     }
 
-    /* Frasi romantiche LIBERE sullo sfondo, senza alcun riquadro */
+    /* Frasi romantiche dorate libere sotto il video */
     .romantic-caption-area {
+      position: relative;
       width: 100%;
-      max-width: 680px;
-      padding: 0.3rem 1.2rem;
+      max-width: 700px;
+      padding: 0.35rem 1.2rem;
       text-align: center;
-      min-height: 76px;
+      min-height: 82px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -245,12 +339,10 @@
 
     .romantic-quote-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+      font-size: clamp(1.38rem, 4.7vw, 1.8rem);
       font-style: italic;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.38;
-      color: #fffdf8;
-      text-shadow: 0 2px 14px rgba(22, 34, 27, 0.42);
       opacity: 1;
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
@@ -261,10 +353,26 @@
     }
 
     .quote-flourish {
-      width: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+      width: 120px;
+    }
+
+    .quote-flourish span {
+      flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
-      margin-top: 0.65rem;
+    }
+
+    .quote-flourish i {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px var(--gold-bright);
     }
 
     .video-bottom-cta {
@@ -277,7 +385,7 @@
     }
 
     /* =========================================
-       FASE 3: INVITO DI ALTA CERIMONIA SU VERDE SALVIA
+       FASE 3: INVITO DI ALTA CERIMONIA ORO & SALVIA
        ========================================= */
     #stage-invite {
       position: relative;
@@ -299,7 +407,6 @@
       pointer-events: auto;
     }
 
-    /* Foglio partecipazione editoriale avorio & oro */
     .invitation-sheet {
       width: 100%;
       max-width: 540px;
@@ -311,24 +418,26 @@
         0 2px 10px rgba(20, 32, 25, 0.15);
       text-align: center;
       position: relative;
+      overflow: hidden;
       animation: riseUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Doppio filo dorato inciso lungo il perimetro */
     .invitation-sheet::before {
       content: "";
       position: absolute;
       inset: 12px;
-      border: 1px solid rgba(197, 159, 89, 0.65);
+      border: 1px solid rgba(197, 159, 89, 0.72);
       pointer-events: none;
+      z-index: 2;
     }
 
     .invitation-sheet::after {
       content: "";
       position: absolute;
       inset: 16px;
-      border: 0.5px solid rgba(197, 159, 89, 0.35);
+      border: 0.5px solid rgba(197, 159, 89, 0.4);
       pointer-events: none;
+      z-index: 2;
     }
 
     .botanical-crest {
@@ -339,43 +448,51 @@
       align-items: center;
       justify-content: center;
       color: var(--gold);
+      position: relative;
+      z-index: 4;
+      filter: drop-shadow(0 0 6px rgba(197, 159, 89, 0.35));
     }
 
     .sheet-overline {
       font-family: 'Cinzel', serif;
       font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: var(--sage-main);
+      color: var(--gold-deep);
       margin-bottom: 1.1rem;
+      position: relative;
+      z-index: 4;
     }
 
     .couple-script {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.3rem, 11vw, 4.7rem);
+      font-size: clamp(3.35rem, 11vw, 4.85rem);
       font-weight: 400;
-      color: var(--sage-dark);
-      line-height: 1.02;
+      line-height: 1.06;
       margin-bottom: 0.25rem;
+      padding: 0 0.35rem;
+      position: relative;
+      z-index: 4;
     }
 
     .couple-script .amp {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 0.68em;
-      color: var(--gold-deep);
       padding: 0 0.15em;
     }
 
     .event-headline {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 0.94rem;
+      font-weight: 600;
       letter-spacing: 0.34em;
       text-transform: uppercase;
-      color: var(--gold-deep);
       margin-top: 0.9rem;
       margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 4;
     }
 
     .gold-rule {
@@ -385,6 +502,8 @@
       gap: 0.9rem;
       margin: 0 auto 1.6rem;
       width: 68%;
+      position: relative;
+      z-index: 4;
     }
 
     .gold-rule span {
@@ -394,9 +513,16 @@
     }
 
     .gold-rule svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       fill: var(--gold);
+      filter: drop-shadow(0 0 5px rgba(242, 220, 155, 0.8));
+      animation: starPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
     }
 
     .editorial-verse {
@@ -407,15 +533,16 @@
       color: var(--ink-soft);
       max-width: 400px;
       margin: 0 auto 2.2rem;
+      position: relative;
+      z-index: 4;
     }
 
-    /* Sezione Data e Luogo senza box pesanti, impaginata come partecipazione classica */
     .ceremony-details {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       padding: 1.6rem 0;
-      border-top: 1px solid rgba(197, 159, 89, 0.38);
-      border-bottom: 1px solid rgba(197, 159, 89, 0.38);
+      border-top: 1px solid rgba(197, 159, 89, 0.42);
+      border-bottom: 1px solid rgba(197, 159, 89, 0.42);
       margin-bottom: 2.1rem;
     }
 
@@ -430,38 +557,39 @@
     .date-side {
       font-family: 'Cinzel', serif;
       font-size: 0.74rem;
+      font-weight: 600;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--sage-main);
+      color: var(--gold-deep);
       padding: 0.35rem 0;
-      border-top: 1px solid rgba(197, 159, 89, 0.45);
-      border-bottom: 1px solid rgba(197, 159, 89, 0.45);
-      min-width: 92px;
+      border-top: 1px solid rgba(197, 159, 89, 0.5);
+      border-bottom: 1px solid rgba(197, 159, 89, 0.5);
+      min-width: 96px;
     }
 
     .date-day {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.1rem;
-      font-weight: 600;
+      font-size: 3.3rem;
+      font-weight: 700;
       line-height: 1;
-      color: var(--sage-dark);
+      padding: 0 0.2rem;
     }
 
     .venue-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      font-weight: 600;
-      color: var(--sage-dark);
+      font-size: 1.85rem;
+      font-weight: 700;
       letter-spacing: 0.03em;
     }
 
     .venue-address {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-top: 0.25rem;
+      color: var(--gold-deep);
+      margin-top: 0.28rem;
     }
 
     .btn-maps {
@@ -470,9 +598,9 @@
       justify-content: center;
       gap: 0.55rem;
       margin-top: 1.35rem;
-      padding: 0.75rem 1.7rem;
-      background: transparent;
-      color: var(--sage-dark);
+      padding: 0.78rem 1.75rem;
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.9), rgba(246, 241, 231, 0.9));
+      color: var(--gold-deep);
       text-decoration: none;
       font-family: 'Cinzel', serif;
       font-size: 0.72rem;
@@ -481,12 +609,13 @@
       text-transform: uppercase;
       border-radius: 999px;
       border: 1px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(140, 102, 35, 0.14);
       transition: all 0.3s ease;
     }
 
     .btn-maps:hover {
       background: var(--sage-dark);
-      border-color: var(--sage-dark);
+      border-color: var(--gold);
       color: var(--gold-champagne);
       transform: translateY(-1px);
     }
@@ -505,7 +634,7 @@
     /* RSVP minimalista ed elegante */
     .rsvp-section {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       text-align: left;
       max-width: 410px;
       margin: 0 auto;
@@ -514,11 +643,10 @@
     .rsvp-heading {
       text-align: center;
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--sage-dark);
       margin-bottom: 0.35rem;
     }
 
@@ -539,9 +667,10 @@
       display: block;
       font-family: 'Cinzel', serif;
       font-size: 0.65rem;
+      font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--sage-main);
+      color: var(--gold-deep);
       margin-bottom: 0.3rem;
     }
 
@@ -549,7 +678,7 @@
       width: 100%;
       padding: 0.65rem 0.2rem;
       border: none;
-      border-bottom: 1px solid rgba(150, 114, 50, 0.45);
+      border-bottom: 1px solid rgba(150, 114, 50, 0.5);
       background: transparent;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.15rem;
@@ -560,7 +689,7 @@
     }
 
     .form-control:focus {
-      border-bottom-color: var(--sage-dark);
+      border-bottom-color: var(--gold-deep);
     }
 
     .btn-submit {
@@ -601,7 +730,7 @@
 
     .replay-links {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       margin-top: 2rem;
       display: flex;
       justify-content: center;
@@ -612,9 +741,10 @@
     .link-btn {
       background: none;
       border: none;
-      color: var(--sage-main);
+      color: var(--gold-deep);
       font-family: 'Cinzel', serif;
       font-size: 0.66rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       text-decoration: underline;
@@ -625,7 +755,7 @@
     }
 
     .link-btn:hover {
-      color: var(--gold-deep);
+      color: var(--sage-dark);
     }
 
     @keyframes pulseRing {
@@ -654,10 +784,11 @@
   <!-- 1. SCHERMATA INTRO IN LOOP CON PULSANTE APRI -->
   <section id="stage-intro" class="stage active" aria-label="Introduzione">
     <video id="intro-video" class="bg-video" src="./intro.mp4" autoplay loop muted playsinline></video>
+    <div class="sparkles-layer" data-sparkles="14"></div>
     <div class="intro-overlay">
       <div>
         <p class="intro-subtitle">Un nuovo capitolo insieme</p>
-        <h1 class="intro-names">Giovanni ed Eliana</h1>
+        <h1 class="intro-names gold-foil-light">Giovanni ed Eliana</h1>
       </div>
 
       <div class="open-btn-wrap">
@@ -667,10 +798,11 @@
     </div>
   </section>
 
-  <!-- 2. SCHERMATA VIDEO GRANDE + FRASI ROMANTICHE LIBERE SOTTO -->
+  <!-- 2. SCHERMATA VIDEO GRANDE + FRASI DORATE LIBERE SOTTO -->
   <section id="stage-video" class="stage" aria-label="Video Promessa">
+    <div class="sparkles-layer" data-sparkles="16"></div>
     <div class="video-top-bar">
-      <span class="video-badge">Giovanni ed Eliana</span>
+      <span class="video-badge gold-foil-light">Giovanni ed Eliana</span>
       <button id="btn-skip" class="btn-skip" type="button">Vai all'invito &rarr;</button>
     </div>
 
@@ -679,12 +811,14 @@
         <video id="main-video" src="./video.mp4" controls playsinline></video>
       </div>
 
-      <!-- Frasi romantiche libere sullo sfondo sotto il video (nessun riquadro) -->
+      <!-- Frasi romantiche dorate libere sotto il video -->
       <div class="romantic-caption-area" aria-live="polite">
-        <p id="romantic-quote-text" class="romantic-quote-text">
+        <p id="romantic-quote-text" class="romantic-quote-text gold-foil-light">
           &ldquo;Dal primo sguardo abbiamo capito che il nostro posto era l’uno accanto all’altra.&rdquo;
         </p>
-        <div class="quote-flourish"></div>
+        <div class="quote-flourish">
+          <span></span><i></i><span></span>
+        </div>
       </div>
 
       <div id="video-end-cta" class="video-bottom-cta">
@@ -695,28 +829,33 @@
     </div>
   </section>
 
-  <!-- 3. SCHERMATA INVITO EDITORIALE DI ALTA CERIMONIA -->
+  <!-- 3. SCHERMATA INVITO EDITORIALE CON SCRITTE ORO E SCINTILLE -->
   <main id="stage-invite" class="stage" aria-label="Invito alla Promessa">
+    <div class="sparkles-layer" data-sparkles="18"></div>
+
     <article class="invitation-sheet">
+      <!-- Scintille delicate sopra e intorno ai nomi e ai dettagli -->
+      <div class="sparkles-layer" data-sparkles="16"></div>
+
       <!-- Fregio botanico dorato -->
       <div class="botanical-crest" aria-hidden="true">
         <svg viewBox="0 0 80 44" width="72" height="40" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M40 38 C40 22, 40 12, 40 6" />
-          <path d="M40 28 C30 26, 22 20, 18 12 C26 13, 34 19, 40 28 Z" fill="rgba(197,159,89,0.18)" />
-          <path d="M40 28 C50 26, 58 20, 62 12 C54 13, 46 19, 40 28 Z" fill="rgba(197,159,89,0.18)" />
-          <path d="M40 19 C33 17, 28 12, 26 6 C32 7, 37 12, 40 19 Z" fill="rgba(197,159,89,0.18)" />
-          <path d="M40 19 C47 17, 52 12, 54 6 C48 7, 43 12, 40 19 Z" fill="rgba(197,159,89,0.18)" />
+          <path d="M40 28 C30 26, 22 20, 18 12 C26 13, 34 19, 40 28 Z" fill="rgba(197,159,89,0.22)" />
+          <path d="M40 28 C50 26, 58 20, 62 12 C54 13, 46 19, 40 28 Z" fill="rgba(197,159,89,0.22)" />
+          <path d="M40 19 C33 17, 28 12, 26 6 C32 7, 37 12, 40 19 Z" fill="rgba(197,159,89,0.22)" />
+          <path d="M40 19 C47 17, 52 12, 54 6 C48 7, 43 12, 40 19 Z" fill="rgba(197,159,89,0.22)" />
           <circle cx="40" cy="4" r="1.8" fill="currentColor" />
         </svg>
       </div>
 
       <p class="sheet-overline">Annunciano con gioia</p>
 
-      <h2 class="couple-script">
+      <h2 class="couple-script gold-foil-text">
         Giovanni <span class="amp">&amp;</span> Eliana
       </h2>
 
-      <p class="event-headline">La Nostra Promessa</p>
+      <p class="event-headline gold-foil-text">La Nostra Promessa</p>
 
       <div class="gold-rule" aria-hidden="true">
         <span></span>
@@ -731,11 +870,11 @@
       <div class="ceremony-details">
         <div class="date-row">
           <span class="date-side">Gennaio</span>
-          <span class="date-day">26</span>
+          <span class="date-day gold-foil-text">26</span>
           <span class="date-side">Ore 20:30</span>
         </div>
 
-        <p class="venue-name">Al Convento</p>
+        <p class="venue-name gold-foil-text">Al Convento</p>
         <p class="venue-address">Via Colli Aminei &middot; Napoli</p>
 
         <a
@@ -752,7 +891,7 @@
       </div>
 
       <section class="rsvp-section" aria-label="Conferma partecipazione">
-        <h3 class="rsvp-heading">Conferma di Partecipazione</h3>
+        <h3 class="rsvp-heading gold-foil-text">Conferma di Partecipazione</h3>
         <p class="rsvp-sub">È gradita gentile conferma</p>
 
         <form id="rsvp-form">
@@ -808,7 +947,45 @@
     const btnReplayVideo = document.getElementById('btn-replay-video');
     const btnReplayIntro = document.getElementById('btn-replay-intro');
 
-    // Frasi romantiche che scorrono libere sotto il video
+    // Genera scintille dorate a 4 punte nei contenitori designati
+    function populateSparkles() {
+      const layers = document.querySelectorAll('.sparkles-layer');
+      layers.forEach(layer => {
+        const count = Number(layer.dataset.sparkles || 14);
+        layer.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'sparkle';
+          const size = (Math.random() * 11 + 7).toFixed(1);
+          const left = (Math.random() * 94 + 3).toFixed(1);
+          const top = (Math.random() * 92 + 4).toFixed(1);
+          const dur = (Math.random() * 3.2 + 3.2).toFixed(2);
+          const delay = (Math.random() * 4.5).toFixed(2);
+
+          el.style.setProperty('--size', `${size}px`);
+          el.style.setProperty('--dur', `${dur}s`);
+          el.style.setProperty('--delay', `${delay}s`);
+          el.style.left = `${left}%`;
+          el.style.top = `${top}%`;
+
+          el.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <radialGradient id="sg-${i}-${count}" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#f5e1a4" />
+                  <stop offset="100%" stop-color="#c59f59" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path fill="url(#sg-${i}-${count})" d="M12 0 C12.8 8.2, 15.8 11.2, 24 12 C15.8 12.8, 12.8 15.8, 12 24 C11.2 15.8, 8.2 12.8, 0 12 C8.2 11.2, 11.2 8.2, 12 0 Z"/>
+            </svg>
+          `;
+          layer.appendChild(el);
+        }
+      });
+    }
+
+    // Frasi romantiche dorate che scorrono libere sotto il video
     const romanticQuotes = [
       "“Dal primo sguardo abbiamo capito che il nostro posto era l’uno accanto all’altra.”",
       "“Due anime, un solo battito, mille sogni da costruire insieme.”",
@@ -880,6 +1057,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      populateSparkles();
       introVideo.play().catch(() => {});
     });
 
