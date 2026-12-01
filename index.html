@@ -385,7 +385,7 @@
     }
 
     /* =========================================
-       FASE 3: INVITO DI ALTA CERIMONIA ORO & SALVIA
+       FASE 3: INVITO EDITORIALE ORO & SALVIA
        ========================================= */
     #stage-invite {
       position: relative;
@@ -631,7 +631,7 @@
       fill: var(--gold-champagne);
     }
 
-    /* RSVP minimalista ed elegante */
+    /* RSVP minimalista ed elegante con conferma su WhatsApp */
     .rsvp-section {
       position: relative;
       z-index: 4;
@@ -654,9 +654,30 @@
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--ink-soft);
-      margin-bottom: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rsvp-phone {
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .rsvp-phone a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(197, 159, 89, 0.55);
+      padding-bottom: 2px;
+      transition: color 0.25s ease;
+    }
+
+    .rsvp-phone a:hover {
+      color: var(--sage-dark);
     }
 
     .form-group {
@@ -703,7 +724,7 @@
       font-family: 'Cinzel', serif;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(51, 71, 59, 0.22);
@@ -726,6 +747,98 @@
       font-size: 1.15rem;
       color: var(--sage-dark);
       line-height: 1.5;
+    }
+
+    /* Sezione Regalo / IBAN */
+    .gift-section {
+      position: relative;
+      z-index: 4;
+      margin-top: 2.3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(197, 159, 89, 0.42);
+      text-align: center;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gift-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      font-style: italic;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      margin-bottom: 0.95rem;
+    }
+
+    .gift-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.35rem;
+    }
+
+    .iban-box {
+      padding: 1rem 0.8rem;
+      border-top: 1px solid rgba(197, 159, 89, 0.45);
+      border-bottom: 1px solid rgba(197, 159, 89, 0.45);
+      background: rgba(255, 253, 248, 0.55);
+    }
+
+    .iban-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .iban-code {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.76rem, 3.3vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+      user-select: all;
+      margin-bottom: 0.85rem;
+    }
+
+    .btn-copy-iban {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.45rem;
+      background: transparent;
+      color: var(--gold-deep);
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-copy-iban:hover {
+      background: var(--sage-dark);
+      border-color: var(--sage-dark);
+      color: var(--gold-champagne);
+    }
+
+    .copy-feedback {
+      display: block;
+      min-height: 1.2rem;
+      margin-top: 0.45rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--sage-dark);
     }
 
     .replay-links {
@@ -890,9 +1003,13 @@
         </a>
       </div>
 
+      <!-- SEZIONE CONFERMA PARTECIPAZIONE SU WHATSAPP (+39 351 148 1691) -->
       <section class="rsvp-section" aria-label="Conferma partecipazione">
         <h3 class="rsvp-heading gold-foil-text">Conferma di Partecipazione</h3>
-        <p class="rsvp-sub">È gradita gentile conferma</p>
+        <p class="rsvp-sub">È gradita gentile conferma su WhatsApp al numero</p>
+        <p class="rsvp-phone">
+          <a href="https://wa.me/393511481691" target="_blank" rel="noopener noreferrer">+39 351 148 1691</a>
+        </p>
 
         <form id="rsvp-form">
           <div class="form-group">
@@ -918,10 +1035,36 @@
             <input type="text" id="guest-notes" class="form-control" placeholder="Facoltativo" />
           </div>
 
-          <button type="submit" class="btn-submit">Conferma Presenza</button>
+          <button type="submit" class="btn-submit">Invia Conferma su WhatsApp</button>
         </form>
 
         <div id="rsvp-feedback" class="rsvp-feedback"></div>
+      </section>
+
+      <!-- SEZIONE REGALO / IBAN -->
+      <section class="gift-section" aria-label="Regalo agli sposi">
+        <div class="gold-rule" style="margin-bottom: 1.3rem;" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
+          <span></span>
+        </div>
+
+        <p class="gift-message">
+          Il nostro viaggio più bello inizia insieme… ✈️<br />
+          Il regalo più grande sarà accompagnarci, con il vostro affetto, nella realizzazione del nostro sogno.
+        </p>
+
+        <p class="gift-signature gold-foil-text">
+          Con amore,<br />
+          Giovanni &amp; Eliana
+        </p>
+
+        <div class="iban-box">
+          <p class="iban-label">IBAN</p>
+          <p id="iban-value" class="iban-code gold-foil-text">IT67A0338501601100000222283</p>
+          <button type="button" id="btn-copy-iban" class="btn-copy-iban">Copia IBAN</button>
+          <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+        </div>
       </section>
 
       <div class="replay-links">
@@ -1080,6 +1223,7 @@
     btnReplayVideo.addEventListener('click', () => showStage('video'));
     btnReplayIntro.addEventListener('click', () => showStage('intro'));
 
+    // Invio conferma partecipazione direttamente su WhatsApp (+39 351 148 1691)
     const rsvpForm = document.getElementById('rsvp-form');
     const rsvpFeedback = document.getElementById('rsvp-feedback');
 
@@ -1088,13 +1232,46 @@
       const name = document.getElementById('guest-name').value.trim();
       const status = document.getElementById('guest-status').value;
       const count = document.getElementById('guest-count').value;
+      const notes = document.getElementById('guest-notes').value.trim();
 
-      rsvpForm.style.display = 'none';
+      let message = `Ciao Giovanni ed Eliana! Sono *${name}*.\nConferma per la vostra Promessa del 26 Gennaio:\n• *Esito:* ${status}\n• *Numero di ospiti:* ${count}`;
+      if (notes) {
+        message += `\n• *Note:* ${notes}`;
+      }
+
+      const whatsappUrl = `https://wa.me/393511481691?text=${encodeURIComponent(message)}`;
+
       rsvpFeedback.style.display = 'block';
       rsvpFeedback.innerHTML = `
         <strong>Grazie ${name}!</strong><br>
-        Abbiamo registrato la tua risposta per la Promessa di Giovanni ed Eliana: <em>${status}</em> (${count} ${Number(count) === 1 ? 'persona' : 'persone'}).
+        Apertura di WhatsApp per inviare la conferma al numero <strong>+39 351 148 1691</strong>...<br>
+        <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-deep); font-weight:600; text-decoration:underline;">Clicca qui se WhatsApp non si apre automaticamente</a>
       `;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Copia IBAN negli appunti
+    const btnCopyIban = document.getElementById('btn-copy-iban');
+    const copyFeedback = document.getElementById('copy-feedback');
+    const ibanText = 'IT67A0338501601100000222283';
+
+    btnCopyIban.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(ibanText);
+        copyFeedback.textContent = 'IBAN copiato negli appunti!';
+      } catch (err) {
+        const tempInput = document.createElement('input');
+        tempInput.value = ibanText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyFeedback.textContent = 'IBAN copiato negli appunti!';
+      }
+      setTimeout(() => {
+        copyFeedback.textContent = '';
+      }, 3500);
     });
   </script>
 </body>
