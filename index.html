@@ -10,19 +10,18 @@
   <style>
     :root {
       --bg-dark: #101713;
-      --sage-deep: #3d5245;
-      --sage-main: #5f7a68;
-      --sage-soft: #8aa392;
+      --sage-deep: #3b5244;
+      --sage-main: #5d7a68;
+      --sage-bg: #6f8c7a;
+      --sage-soft: #8fa998;
       --sage-tint: #eef3ef;
-      --bg-cream: #f6f8f5;
-      --bg-card: #ffffff;
+      --bg-card: #fffefb;
       --gold: #c8a258;
       --gold-dark: #9c7938;
-      --gold-light: #e8d2a2;
+      --gold-light: #edd8aa;
       --text-main: #243029;
       --text-muted: #58695f;
-      --border-gold: rgba(200, 162, 88, 0.45);
-      --border-sage: rgba(95, 122, 104, 0.25);
+      --border-gold: rgba(200, 162, 88, 0.5);
     }
 
     * {
@@ -34,7 +33,7 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      background-color: var(--bg-dark);
+      background-color: var(--sage-bg);
       color: var(--text-main);
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
@@ -67,7 +66,7 @@
 
     /* FASE 1: INTRO IN LOOP */
     #stage-intro {
-      background: #0d1310;
+      background: #1a2620;
       overflow: hidden;
     }
 
@@ -83,7 +82,7 @@
     .intro-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(16, 23, 19, 0.25) 0%, rgba(16, 23, 19, 0.68) 100%);
+      background: radial-gradient(circle at center, rgba(26, 38, 32, 0.25) 0%, rgba(26, 38, 32, 0.72) 100%);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -124,7 +123,7 @@
 
     .btn-open {
       position: relative;
-      background: rgba(61, 82, 69, 0.55);
+      background: rgba(59, 82, 68, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1.5px solid var(--gold-light);
@@ -137,7 +136,7 @@
       padding: 1rem 3.2rem;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(232, 210, 162, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(237, 216, 170, 0.5);
       animation: pulseRing 2.4s infinite;
       transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
@@ -152,63 +151,45 @@
     .open-hint {
       font-size: 0.75rem;
       letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       text-transform: uppercase;
     }
 
-    /* FASE 2: VIDEO PRINCIPALE */
+    /* FASE 2: VIDEO PRINCIPALE + FRASI ROMANTICHE SOTTO IL VIDEO */
     #stage-video {
-      background: #0d1310;
-    }
-
-    .main-video-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0d1310;
-    }
-
-    #main-video {
-      width: 100%;
-      height: 100%;
-      max-height: 100dvh;
-      object-fit: contain;
-      background: #0d1310;
+      background: linear-gradient(180deg, #4b6556 0%, #688573 50%, #4b6556 100%);
+      justify-content: space-between;
+      padding: 0;
     }
 
     .video-top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 1.2rem 1.5rem;
+      width: 100%;
+      padding: 1rem 1.3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(16, 23, 19, 0.8), transparent);
+      background: rgba(36, 51, 42, 0.38);
+      border-bottom: 1px solid rgba(237, 216, 170, 0.28);
       z-index: 5;
+      flex-shrink: 0;
     }
 
     .video-badge {
       color: var(--gold-light);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
     }
 
     .btn-skip {
-      background: rgba(61, 82, 69, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.14);
       border: 1px solid var(--gold-light);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.55rem 1.15rem;
+      padding: 0.5rem 1.05rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -220,33 +201,120 @@
       color: #161d19;
     }
 
-    .video-bottom-cta {
-      position: absolute;
-      bottom: 4.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
+    .video-stage-body {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 1.1rem 1.4rem;
+      gap: 1.1rem;
+      overflow-y: auto;
+    }
+
+    .video-frame {
+      width: 100%;
+      background: #0d1310;
+      border-radius: 18px;
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 18px 42px rgba(20, 30, 24, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #main-video {
+      width: 100%;
+      max-height: 56dvh;
+      display: block;
+      object-fit: contain;
+      background: #0d1310;
+    }
+
+    /* Riquadro frasi romantiche SOTTO il video */
+    .romantic-quotes-box {
+      width: 100%;
+      background: rgba(36, 51, 42, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(237, 216, 170, 0.48);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(20, 30, 24, 0.2);
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote-ornament {
+      width: 44px;
+      height: 1px;
+      background: var(--gold-light);
+      margin: 0 auto 0.65rem;
+      opacity: 0.8;
+    }
+
+    .romantic-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+      font-style: italic;
+      line-height: 1.42;
+      color: #fffdf8;
+      opacity: 1;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .romantic-quote-text.fade-out {
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease;
+      transform: translateY(6px);
+    }
+
+    .quote-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 0.75rem;
+    }
+
+    .quote-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(237, 216, 170, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .quote-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.25);
+    }
+
+    .video-bottom-cta {
+      display: none;
+      margin-top: 0.2rem;
     }
 
     .video-bottom-cta.visible {
-      opacity: 1;
-      pointer-events: auto;
+      display: block;
+      animation: riseUp 0.5s ease forwards;
     }
 
-    /* FASE 3: INVITO FINALE VERDE SALVIA & ORO */
+    /* FASE 3: INVITO FINALE SU SFONDO VERDE SALVIA */
     #stage-invite {
       position: relative;
       height: auto;
       min-height: 100dvh;
       display: none;
-      background-color: var(--bg-cream);
+      background-color: var(--sage-bg);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(138, 163, 146, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 88% 90%, rgba(200, 162, 88, 0.16) 0%, transparent 50%),
-        linear-gradient(180deg, #eef3ef 0%, #f8faf8 50%, #eef3ef 100%);
+        radial-gradient(circle at 15% 10%, rgba(169, 194, 178, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(59, 82, 68, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, #648270 0%, #7c9987 50%, #5b7866 100%);
       padding: 2.2rem 1rem 4rem;
     }
 
@@ -261,32 +329,30 @@
       width: 100%;
       max-width: 560px;
       background: var(--bg-card);
-      border: 1.5px solid var(--border-gold);
+      border: 2px solid var(--gold);
       border-radius: 22px;
       padding: 2.8rem 1.7rem;
-      box-shadow: 0 24px 60px rgba(36, 48, 41, 0.13);
+      box-shadow: 0 26px 65px rgba(24, 36, 29, 0.32);
       text-align: center;
       position: relative;
       overflow: hidden;
       animation: riseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Fascia superiore verde salvia con bordo oro */
     .card-top-ribbon {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 8px;
-      background: linear-gradient(90deg, var(--sage-deep), var(--sage-main), var(--gold), var(--sage-main), var(--sage-deep));
+      background: linear-gradient(90deg, var(--sage-deep), var(--gold), var(--sage-deep));
     }
 
-    /* Cornice interna dorata */
     .invite-card::before {
       content: "";
       position: absolute;
       inset: 12px;
-      border: 1px solid rgba(200, 162, 88, 0.42);
+      border: 1px solid rgba(200, 162, 88, 0.55);
       border-radius: 15px;
       pointer-events: none;
     }
@@ -306,7 +372,7 @@
       font-weight: 600;
       color: var(--gold-light);
       background: linear-gradient(145deg, var(--sage-deep), var(--sage-main));
-      box-shadow: 0 8px 20px rgba(61, 82, 69, 0.22);
+      box-shadow: 0 8px 20px rgba(59, 82, 68, 0.25);
       position: relative;
       z-index: 2;
     }
@@ -346,8 +412,8 @@
       font-style: italic;
       color: var(--gold-dark);
       padding: 0.15rem 1.2rem;
-      border-top: 1px solid rgba(200, 162, 88, 0.35);
-      border-bottom: 1px solid rgba(200, 162, 88, 0.35);
+      border-top: 1px solid rgba(200, 162, 88, 0.45);
+      border-bottom: 1px solid rgba(200, 162, 88, 0.45);
       margin-top: 0.35rem;
       margin-bottom: 1.5rem;
       position: relative;
@@ -405,7 +471,6 @@
       font-weight: 500;
     }
 
-    /* Pulsante Google Maps */
     .btn-maps {
       display: inline-flex;
       align-items: center;
@@ -422,7 +487,7 @@
       text-transform: uppercase;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      box-shadow: 0 8px 20px rgba(61, 82, 69, 0.22);
+      box-shadow: 0 8px 20px rgba(59, 82, 68, 0.22);
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
@@ -486,7 +551,7 @@
     .form-control {
       width: 100%;
       padding: 0.8rem 0.95rem;
-      border: 1px solid rgba(95, 122, 104, 0.38);
+      border: 1px solid rgba(93, 122, 104, 0.42);
       border-radius: 10px;
       background: #fbfdfb;
       font-family: 'Montserrat', sans-serif;
@@ -515,7 +580,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(61, 82, 69, 0.26);
+      box-shadow: 0 10px 24px rgba(59, 82, 68, 0.26);
       transition: transform 0.2s ease, background 0.25s ease;
     }
 
@@ -566,9 +631,9 @@
     }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(232, 210, 162, 0.55); }
-      70% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 18px rgba(232, 210, 162, 0); }
-      100% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(232, 210, 162, 0); }
+      0% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(237, 216, 170, 0.55); }
+      70% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 18px rgba(237, 216, 170, 0); }
+      100% { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(237, 216, 170, 0); }
     }
 
     @keyframes fadeDown {
@@ -612,18 +677,29 @@
     </div>
   </section>
 
-  <!-- 2. SCHERMATA VIDEO PRINCIPALE -->
+  <!-- 2. SCHERMATA VIDEO PRINCIPALE + FRASI ROMANTICHE SOTTO -->
   <section id="stage-video" class="stage" aria-label="Video Promessa">
-    <div class="main-video-container">
-      <div class="video-top-bar">
-        <span class="video-badge">Giovanni ed Eliana</span>
-        <button id="btn-skip" class="btn-skip" type="button">Vai all'invito &rarr;</button>
+    <div class="video-top-bar">
+      <span class="video-badge">Giovanni ed Eliana</span>
+      <button id="btn-skip" class="btn-skip" type="button">Vai all'invito &rarr;</button>
+    </div>
+
+    <div class="video-stage-body">
+      <div class="video-frame">
+        <video id="main-video" src="./video.mp4" controls playsinline></video>
       </div>
 
-      <video id="main-video" src="./video.mp4" controls playsinline></video>
+      <!-- Frasi romantiche posizionate SOTTO il video -->
+      <div class="romantic-quotes-box" aria-live="polite">
+        <div class="quote-ornament"></div>
+        <p id="romantic-quote-text" class="romantic-quote-text">
+          &ldquo;Dal primo sguardo abbiamo capito che il nostro posto era l’uno accanto all’altra.&rdquo;
+        </p>
+        <div id="quote-dots" class="quote-dots"></div>
+      </div>
 
       <div id="video-end-cta" class="video-bottom-cta">
-        <button id="btn-to-invite" class="btn-open" type="button" style="font-size:1.15rem; padding:0.85rem 2.2rem;">
+        <button id="btn-to-invite" class="btn-open" type="button" style="font-size:1.1rem; padding:0.8rem 2.1rem;">
           Apri l'invito
         </button>
       </div>
@@ -733,12 +809,65 @@
     const btnReplayVideo = document.getElementById('btn-replay-video');
     const btnReplayIntro = document.getElementById('btn-replay-intro');
 
+    // Frasi romantiche che scorrono SOTTO il video
+    const romanticQuotes = [
+      "“Dal primo sguardo abbiamo capito che il nostro posto era l’uno accanto all’altra.”",
+      "“Due anime, un solo battito, mille sogni da costruire insieme.”",
+      "“Amarsi non è guardarsi l’un l’altro, ma guardare insieme nella stessa direzione.”",
+      "“Ogni giorno scelto insieme ci ha portati fino a questa promessa.”",
+      "“Il meglio della nostra storia deve ancora iniziare… insieme a voi.”"
+    ];
+
+    const quoteTextEl = document.getElementById('romantic-quote-text');
+    const quoteDotsEl = document.getElementById('quote-dots');
+    let quoteIndex = 0;
+    let quoteTimer = null;
+
+    function initQuoteDots() {
+      quoteDotsEl.innerHTML = '';
+      romanticQuotes.forEach((_, idx) => {
+        const dot = document.createElement('span');
+        dot.className = 'quote-dot' + (idx === 0 ? ' active' : '');
+        quoteDotsEl.appendChild(dot);
+      });
+    }
+
+    function updateDots(index) {
+      const dots = quoteDotsEl.querySelectorAll('.quote-dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function startQuotesRotation() {
+      stopQuotesRotation();
+      quoteIndex = 0;
+      quoteTextEl.textContent = romanticQuotes[0];
+      updateDots(0);
+
+      quoteTimer = setInterval(() => {
+        quoteTextEl.classList.add('fade-out');
+        setTimeout(() => {
+          quoteIndex = (quoteIndex + 1) % romanticQuotes.length;
+          quoteTextEl.textContent = romanticQuotes[quoteIndex];
+          updateDots(quoteIndex);
+          quoteTextEl.classList.remove('fade-out');
+        }, 650);
+      }, 4800);
+    }
+
+    function stopQuotesRotation() {
+      if (quoteTimer) {
+        clearInterval(quoteTimer);
+        quoteTimer = null;
+      }
+    }
+
     function showStage(target) {
       [stageIntro, stageVideo, stageInvite].forEach(el => {
         el.classList.remove('active');
       });
 
       if (target === 'intro') {
+        stopQuotesRotation();
         stageInvite.style.display = 'none';
         stageIntro.classList.add('active');
         mainVideo.pause();
@@ -751,11 +880,13 @@
         introVideo.pause();
         mainVideo.currentTime = 0;
         mainVideo.muted = false;
+        startQuotesRotation();
         mainVideo.play().catch(() => {
           mainVideo.muted = true;
           mainVideo.play().catch(() => {});
         });
       } else if (target === 'invite') {
+        stopQuotesRotation();
         introVideo.pause();
         mainVideo.pause();
         stageInvite.style.display = 'flex';
@@ -767,6 +898,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initQuoteDots();
       introVideo.play().catch(() => {});
     });
 
