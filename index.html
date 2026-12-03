@@ -739,6 +739,7 @@
       line-height: 1.5;
     }
 
+    /* SEZIONE LISTA VIAGGIO & IBAN */
     .gift-section {
       position: relative;
       z-index: 4;
@@ -751,28 +752,58 @@
       margin-right: auto;
     }
 
+    .btn-travel-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(246, 241, 231, 0.95));
+      color: var(--gold-deep);
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(140, 102, 35, 0.15);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-travel-toggle:hover,
+    .btn-travel-toggle[aria-expanded="true"] {
+      background: var(--sage-dark);
+      border-color: var(--gold);
+      color: var(--gold-champagne);
+      transform: translateY(-1px);
+    }
+
+    .travel-collapse {
+      display: none;
+      margin-top: 1.4rem;
+      animation: riseUp 0.45s ease forwards;
+    }
+
+    .travel-collapse.open {
+      display: block;
+    }
+
     .gift-message {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.24rem;
       font-style: italic;
       line-height: 1.62;
       color: var(--ink-soft);
-      margin-bottom: 0.95rem;
-    }
-
-    .gift-signature {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.95rem;
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.15rem;
     }
 
     .iban-box {
-      padding: 1rem 0.8rem;
+      padding: 1.1rem 0.85rem;
       border-top: 1px solid rgba(197, 159, 89, 0.45);
       border-bottom: 1px solid rgba(197, 159, 89, 0.45);
-      background: rgba(255, 253, 248, 0.55);
+      background: rgba(255, 253, 248, 0.65);
     }
 
     .iban-holder {
@@ -877,7 +908,7 @@
     }
 
     @keyframes riseUp {
-      from { opacity: 0; transform: translateY(22px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -1035,29 +1066,36 @@
         <div id="rsvp-feedback" class="rsvp-feedback"></div>
       </section>
 
-      <section class="gift-section" aria-label="Regalo agli sposi">
+      <!-- SEZIONE LISTA VIAGGIO A SCOMPARSA -->
+      <section class="gift-section" aria-label="Lista Viaggio">
         <div class="gold-rule" style="margin-bottom: 1.3rem;" aria-hidden="true">
           <span></span>
           <svg viewBox="0 0 16 16"><path d="M8 0 L10.2 5.8 L16 8 L10.2 10.2 L8 16 L5.8 10.2 L0 8 L5.8 5.8 Z"/></svg>
           <span></span>
         </div>
 
-        <p class="gift-message">
-          Il nostro viaggio più bello inizia insieme… ✈️<br />
-          Il regalo più grande sarà accompagnarci, con il vostro affetto, nella realizzazione del nostro sogno.
-        </p>
+        <button
+          type="button"
+          id="btn-travel-toggle"
+          class="btn-travel-toggle"
+          aria-expanded="false"
+          aria-controls="travel-details"
+        >
+          ✈️ Lista Viaggio
+        </button>
 
-        <p class="gift-signature gold-foil-text">
-          Con amore,<br />
-          Giovanni &amp; Eliana
-        </p>
+        <div id="travel-details" class="travel-collapse">
+          <p class="gift-message">
+            &ldquo;Il nostro viaggio più bello inizia insieme... Se vi fa piacere accompagnarci anche in questa nuova avventura, potete aiutarci a realizzare il nostro sogno qui:&rdquo;
+          </p>
 
-        <div class="iban-box">
-          <p class="iban-holder">Intestatario: Eliana Lanzi</p>
-          <p class="iban-label">IBAN</p>
-          <p id="iban-value" class="iban-code gold-foil-text">IT67A0338501601100000222283</p>
-          <button type="button" id="btn-copy-iban" class="btn-copy-iban">Copia IBAN</button>
-          <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+          <div class="iban-box">
+            <p class="iban-holder">Intestatario: Eliana Lanzi</p>
+            <p class="iban-label">IBAN</p>
+            <p id="iban-value" class="iban-code gold-foil-text">IT67A0338501601100000222283</p>
+            <button type="button" id="btn-copy-iban" class="btn-copy-iban">Copia IBAN</button>
+            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+          </div>
         </div>
       </section>
 
@@ -1249,6 +1287,15 @@
       `;
 
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Apertura/chiusura Lista Viaggio
+    const btnTravelToggle = document.getElementById('btn-travel-toggle');
+    const travelDetails = document.getElementById('travel-details');
+
+    btnTravelToggle.addEventListener('click', () => {
+      const isOpen = travelDetails.classList.toggle('open');
+      btnTravelToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
     const btnCopyIban = document.getElementById('btn-copy-iban');
